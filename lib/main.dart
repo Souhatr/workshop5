@@ -7,13 +7,11 @@ import 'package:waiting_room_app/queue_provider.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-const SUPABASE_URL='https://vgstdddqbhezsebqokzy.supabase.co';
-const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZnc3RkZGRxYmhlenNlYnFva3p5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTkzODI4NTIsImV4cCI6MjA3NDk1ODg1Mn0.Y6sava_htWk750tjqlZKzO1BB465nw-KjrBZ_nnkpbk';
+  const SUPABASE_URL = 'https://vgstdddqbhezsebqokzy.supabase.co';
+  const SUPABASE_ANON_KEY =
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZnc3RkZGRxYmhlenNlYnFva3p5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTkzODI4NTIsImV4cCI6MjA3NDk1ODg1Mn0.Y6sava_htWk750tjqlZKzO1BB465nw-KjrBZ_nnkpbk';
 
-await Supabase.initialize(
-    url: SUPABASE_URL,
-    anonKey: SUPABASE_ANON_KEY,
-  );
+  await Supabase.initialize(url: SUPABASE_URL, anonKey: SUPABASE_ANON_KEY);
   /*Initialize Supabase with environment variables
   final supabaseUrl = dotenv.env['SUPABASE_URL'] ?? '';
   final supabaseAnonKey = dotenv.env['SUPABASE_ANON_KEY'] ?? '';
@@ -74,10 +72,7 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Waiting Room'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Waiting Room'), centerTitle: true),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -129,15 +124,18 @@ class _WaitingRoomScreenState extends State<WaitingRoomScreen> {
                       return Card(
                         margin: const EdgeInsets.symmetric(vertical: 4),
                         child: ListTile(
-                          title: Text(client.name),
+                          title: Text(client['name']),
                           subtitle: Text(
-                            client.createdAt.toString().split('.')[0],
-                            style: const TextStyle(fontSize: 12, color: Colors.grey),
+                            client['lat'] == null || client['lng'] == null
+                                ? '📍 Location not captured'
+                                : '📍 ${client['lat']!.toStringAsFixed(4)}, ${client['lng']!.toStringAsFixed(4)}',
                           ),
                           trailing: IconButton(
                             icon: const Icon(Icons.delete, color: Colors.red),
                             onPressed: () {
-                              context.read<QueueProvider>().removeClient(client.id);
+                              context.read<QueueProvider>().removeClient(
+                                client['id'],
+                              );
                             },
                           ),
                         ),
